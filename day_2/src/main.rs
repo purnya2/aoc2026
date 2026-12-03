@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::env;
 use std::fs;
 
 fn main() {
@@ -70,7 +69,6 @@ fn reorder_pattern(t_pos: usize, pattern: &str) -> usize {
     if t_pos == 0 {
         return t_pos;
     }
-
     pattern.chars().count() - t_pos
 }
 

@@ -23,8 +23,8 @@ fn main() {
     ordered_list.sort_by_key(|a| a.1);
 
     //let thing: i32 = ordered_list.iter().rev().map(|e| e.0).take(3).product(); // vabb ts e' per quiz 1
-    let thing: i32 = ordered_list.iter().map(|e| e.0).take(3).product();
+    let solution: i32 = ordered_list.iter().map(|e| e.0).take(3).product();
 
     println!("{:?}", ordered_list);
-    println!("{:?}", thing);
+    println!("{:?}", solution);
 }
