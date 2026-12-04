@@ -26,16 +26,12 @@ fn get_barcode_len(window: usize, line: &str) -> usize {
         for j in 0..window {
             let pos = j + i * window;
             if pos >= line.len() {
-                continue;
+                break;
             }
 
-            let (line_char, check_char) = (line_chars[pos], checker[j]);
-
-            match (line_char, check_char) {
-                (a, b) if is_color(a) && is_color(b) => {
-                    if a != b {
-                        return get_barcode_len(window + 1, line);
-                    }
+            match (line_chars[pos], checker[j]) {
+                (a, b) if is_color(a) && is_color(b) && a != b => {
+                    return get_barcode_len(window + 1, line);
                 }
 
                 (a, '?' | '*') if is_color(a) => checker[j] = a,
@@ -47,9 +43,10 @@ fn get_barcode_len(window: usize, line: &str) -> usize {
         }
     }
     if checker.iter().any(|c| *c == '?') {
-        return get_barcode_len(window + 1, line);
+        get_barcode_len(window + 1, line)
+    } else {
+        window
     }
-    window
 }
 
 fn is_color(c: char) -> bool {
