@@ -1,5 +1,4 @@
 use std::fs;
-use std::hash::Hash;
 
 struct TreeMap {
     map: Vec<Vec<char>>,
